@@ -1,68 +1,55 @@
-<div align="center">
+# ♟️ Checkers
 
-# Checkers
+A two-player desktop Checkers game built with C++ and Qt.
+Built as a team project showcasing data structures, game logic, and GUI development.
 
-**A two-player desktop Checkers game built with C++ and Qt**
-
-![Language](https://img.shields.io/badge/language-C%2B%2B-00599C)
-![Framework](https://img.shields.io/badge/framework-Qt-41CD52)
-![Status](https://img.shields.io/badge/status-in%20development-orange)
-
-</div>
+![Language](https://img.shields.io/badge/language-C%2B%2B-00599C) ![Framework](https://img.shields.io/badge/framework-Qt-41CD52) ![Status](https://img.shields.io/badge/status-in%20development-orange)
 
 ---
 
-## Overview
+## 🔍 What is Checkers?
 
-This project implements the game of Checkers in C++, with a graphical interface developed in Qt. The design separates the game logic from the user interface, so that the rules can be tested independently through a console version.
+**Checkers** is a strategy board game for two players, who move pieces diagonally and capture by jumping over their opponent. You win when your opponent has no pieces or no legal moves.
 
-## Features
+This project has two kinds of pieces:
 
-| Feature | Description | Status |
-|---|---|---|
-| Move generation | Simple moves, captures, multi-jumps and forced capture | In progress |
-| Game management | Promotion, turn tracking, undo and win detection | Planned |
-| Graphical interface | Interactive board with legal-move highlighting | Planned |
-| Save and load | Store a game in a file and resume it later | Planned |
-| Computer opponent | Single-player mode | Optional |
+- `Man` — moves diagonally forward
+- `King` — a man that reached the far row, and can also move backward
 
-## Game Rules
+---
 
-1. Men move one square diagonally forward onto an empty square.
-2. Pieces are captured by jumping over them onto an empty square.
-3. Capturing is mandatory when available.
-4. A piece must continue jumping while further captures are possible.
-5. A man reaching the far row is promoted to king.
-6. A player with no pieces or no legal moves loses.
+## ✨ Features
 
-## Getting Started
+| Feature | Status |
+|---|---|
+| Simple moves, captures and multi-jumps | 🔨 In progress |
+| Forced capture, promotion and undo | 🗓️ Planned |
+| Qt graphical interface with move highlighting | 🗓️ Planned |
+| Save and load | 🗓️ Planned |
+| Computer opponent | 💡 Optional |
 
-### Prerequisites
+---
 
-- A C++ compiler
-- Qt and Qt Creator
+## 🧠 Data Structures
 
-### Build and Run
+- `LinkedList<Move>` — holds the legal moves for each turn
+- `Stack` — records moves so they can be undone
+
+---
+
+## 🚀 Getting Started
 
 1. Clone the repository.
 2. Open the project in Qt Creator.
-3. Select a build kit.
-4. Build and run the project.
+3. Select a build kit, then build and run.
 
-## Development Workflow
+---
 
-All work is done on feature branches. The `main` branch receives only code that compiles and passes its tests.
+## 🌿 Workflow
+
+New code goes on a feature branch and is merged into `main` once it compiles and passes its tests.
 
 ```bash
-git checkout main
-git pull
-git checkout -b feature/<name>
-git push -u origin feature/<name>
+git checkout -b feature/gui
+git push -u origin feature/gui
 ```
-
-## Responsibilities
-
-| Component | Branch |
-|---|---|
-| Qt graphical interface | `feature/gui` |
-| Save and load | `feature/save-load` |
